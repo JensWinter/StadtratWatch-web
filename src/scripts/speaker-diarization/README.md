@@ -91,12 +91,12 @@ docker build -t srw-speaker-diarization .
 ## Generate RTTM file
 
 The following command generates the RTTM file from the audio file. The RTTM file contains the speaker diarization information.
-Depending on the size (length) of the audio file, the process can take several hours.
+Depending on the size (length) of the audio file, the process can take several hours. Run from the repository root:
 
 ```bash
 DATE=2025-09-25
 INDEX=00
-HUGGING_FACE_API_TOKEN=<HuggingFace API token>
+HUGGING_FACE_API_TOKEN=hf_
 docker run \
   --rm \
   -v $(pwd)/sessions-media-files/$DATE:/session \
@@ -123,7 +123,7 @@ The HuggingFace token needs read access, and its account must have accepted the 
 ```bash
 DATE=2025-09-25
 INDEX=00
-HUGGING_FACE_API_TOKEN=<HuggingFace API token>
+HUGGING_FACE_API_TOKEN=hf_
 src/scripts/speaker-diarization/.venv/bin/python src/scripts/speaker-diarization/speaker_diarization.py \
   sessions-media-files/$DATE/$DATE-audio-$INDEX.wav \
   sessions-media-files/$DATE/$DATE-speakers-$INDEX.rttm \
@@ -145,7 +145,7 @@ To repeat the measurement, cut an excerpt (minutes 10 to 20), run both and compa
 
 ```bash
 DATE=2025-09-25
-HUGGING_FACE_API_TOKEN=<HuggingFace API token>
+HUGGING_FACE_API_TOKEN=hf_
 ffmpeg -ss 600 -t 600 -i sessions-media-files/$DATE/$DATE-audio-00.wav -c copy -y sessions-media-files/$DATE/$DATE-excerpt.wav
 ```
 
