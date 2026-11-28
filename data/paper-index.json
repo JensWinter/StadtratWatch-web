@@ -60488,6 +60488,14 @@
     "name": "Jahresbericht des Beirates für Integration und Migration 2025"
   },
   {
+    "oparlId": "https://ratsinfo.magdeburg.de/oparl/bodies/0001/papers/vo/249779",
+    "id": "249779",
+    "date": "2026-11-24",
+    "paperType": "Beschlussvorlage",
+    "reference": "DS0405/26",
+    "name": "Entwicklungsmaßnahme Magdeburg Rothensee Zone IV"
+  },
+  {
     "oparlId": "https://ratsinfo.magdeburg.de/oparl/bodies/0001/papers/vo/249781",
     "id": "249781",
     "date": "2026-09-25",
@@ -61256,6 +61264,14 @@
     "name": "Einstellung der Zwischenabwägung in der Bauleitplanung"
   },
   {
+    "oparlId": "https://ratsinfo.magdeburg.de/oparl/bodies/0001/papers/vo/250153",
+    "id": "250153",
+    "date": "2026-11-25",
+    "paperType": "Beschlussvorlage",
+    "reference": "DS0515/26",
+    "name": "Neufassung der Benutzungs- und Entgeltordnung für die Überlassung städtischer Schulräume und Schulplätze für schulfremde Zwecke"
+  },
+  {
     "oparlId": "https://ratsinfo.magdeburg.de/oparl/bodies/0001/papers/vo/250155",
     "id": "250155",
     "date": "2026-11-05",
@@ -61558,5 +61574,29 @@
     "paperType": "Anfrage",
     "reference": "F0339/26",
     "name": "Regenbogenflaggen-Graffiti beim Kunstmarkt \"Heinz\" in Buckau"
+  },
+  {
+    "oparlId": "https://ratsinfo.magdeburg.de/oparl/bodies/0001/papers/vo/250329",
+    "id": "250329",
+    "date": "2026-11-20",
+    "paperType": "Beschlussvorlage",
+    "reference": "DS0560/26",
+    "name": "Einlage in die Kapitalrücklage der Magdeburger Märkte GmbH"
+  },
+  {
+    "oparlId": "https://ratsinfo.magdeburg.de/oparl/bodies/0001/papers/vo/250358",
+    "id": "250358",
+    "date": "2026-11-25",
+    "paperType": "Anfrage",
+    "reference": "F0346/26",
+    "name": "Marketing-, Grafik- und Social-Media-Stellen in den Beteiligungen der Landeshauptstadt Magdeburg"
+  },
+  {
+    "oparlId": "https://ratsinfo.magdeburg.de/oparl/bodies/0001/papers/vo/250362",
+    "id": "250362",
+    "date": "2026-11-24",
+    "paperType": "Beschlussvorlage",
+    "reference": "DS0564/26",
+    "name": "Überplanmäßige Aufwendungen für das Jahr 2026 – Unterbringung Asylsuchende"
   }
 ]

@@ -1,7 +1,7 @@
 {
   "id": "magdeburg-8",
   "name": "Wahlperiode VIII",
-  "lastUpdate": "2026-11-20T20:00:00Z",
+  "lastUpdate": "2026-11-28T21:00:00Z",
   "sessions": [
     {
       "id": "2024-07-08",
@@ -344,8 +344,8 @@
       "date": "2026-11-09",
       "title": "Stadtratssitzung (Fortsetzung)",
       "youtubeUrl": "https://www.youtube.com/live/NvK_LUfBZwI",
-      "meetingMinutesUrl": null,
-      "approved": false
+      "meetingMinutesUrl": "https://ratsinfo.magdeburg.de/getfile.asp?id=756530&type=do",
+      "approved": true
     }
   ],
   "factions": [
