@@ -168,7 +168,7 @@ Depending on the size (length) of the audio file, the process can take several h
 ```bash
 DATE=2025-11-06
 INDEX=00
-export HUGGING_FACE_API_TOKEN=$(grep '^HUGGING_FACE_API_TOKEN=' .env.local | cut -d= -f2-)
+export HUGGING_FACE_API_TOKEN=hf_
 docker run \
   --rm \
   -v $(pwd)/sessions-media-files/$DATE:/session \

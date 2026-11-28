@@ -23,7 +23,7 @@ export PARLIAMENT_PERIOD=magdeburg-8
 export YOUTUBE_URL=https://www.youtube.com/live/___
 export YEAR=${SESSION%%-*}
 export OPARL_COUNCIL_ORGANIZATION_ID=https://ratsinfo.magdeburg.de/oparl/bodies/0001/organizations/gr/1
-export HUGGING_FACE_API_TOKEN=$(grep '^HUGGING_FACE_API_TOKEN=' .env.local | cut -d= -f2-)
+export HUGGING_FACE_API_TOKEN=hf_
 ```
 
 S3-Ordner im Bucket `stadtrat-watch` (flach, Dateiname enthält das Datum; Ausnahme: `sessions-raw/$SESSION/`):
