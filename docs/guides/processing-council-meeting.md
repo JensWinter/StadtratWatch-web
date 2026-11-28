@@ -163,19 +163,21 @@ docker run \
 ## Generate RTTM file
 
 The following command generates the RTTM file from the audio file. The RTTM file contains the speaker diarization information.
-It runs natively on a Mac with Apple Silicon, using the GPU, and takes under 30 minutes per 4-hour part.
-Set up the Python environment once, as described in [speaker-diarization](../../src/scripts/speaker-diarization/README.md#run-locally-without-docker-macos-gpu).
-Run from the repository root:
+Depending on the size (length) of the audio file, the process can take several hours.
 
 ```bash
 DATE=2025-11-06
 INDEX=00
 export HUGGING_FACE_API_TOKEN=hf_
-src/scripts/speaker-diarization/.venv/bin/python src/scripts/speaker-diarization/speaker_diarization.py \
-  sessions-media-files/$DATE/$DATE-audio-$INDEX.wav \
-  sessions-media-files/$DATE/$DATE-speakers-$INDEX.rttm \
+docker run \
+  --rm \
+  -v $(pwd)/sessions-media-files/$DATE:/session \
+  -w /session \
+  srw-speaker-diarization $DATE-audio-$INDEX.wav $DATE-speakers-$INDEX.rttm \
   $HUGGING_FACE_API_TOKEN
 ```
+
+Alternatively, on a Mac with Apple Silicon, [run it natively on the GPU](../../src/scripts/speaker-diarization/README.md#run-locally-without-docker-macos-gpu).
 
 ## Parse Speakers
 

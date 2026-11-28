@@ -44,8 +44,9 @@ body:
         `sessions-configs`, `sessions-raw`, `sessions-scan-results`, `sessions-scan-results-redacted`, `sessions-speakers`,
         `sessions-speakers-redacted`, `sessions-speeches`, `sessions-speeches-redacted`, `sessions-speeches-with-transcriptions`.
 
-        Reihenfolge: Zweig B (Reden) braucht das Video, das in Zweig A (Abstimmungen) heruntergeladen wird. Sonst hängen die
-        drei Zweige A, B und C (OParl) nicht voneinander ab; erst Abschnitt 4 braucht alle drei.
+        Reihenfolge: Die Diarisierung (Abschnitt 3) dauert Stunden. Am besten früh starten und währenddessen die Abschnitte 1
+        und 2 abarbeiten. Zweig B (Reden) braucht das Video, das in Zweig A (Abstimmungen) heruntergeladen wird. Sonst hängen
+        die drei Zweige A, B und C (OParl) nicht voneinander ab; erst Abschnitt 4 braucht alle drei.
 
         ---
 
@@ -179,20 +180,14 @@ body:
           docker run --rm -v $(pwd)/sessions-media-files/$SESSION:/session -w /session jrottenberg/ffmpeg:4.4-scratch \
             -stats -i $SESSION-video.mp4 -ac 1 -ar 16000 -b:a 256k -y $SESSION-audio.mp3
           ```
-        - [ ] Python-Umgebung für die Diarisierung einrichten (einmalig, und erneut nach Änderungen an `requirements.txt`; braucht
-              Python 3.12 und FFmpeg, `brew install ffmpeg`):
-          ```bash
-          python3.12 -m venv src/scripts/speaker-diarization/.venv
-          src/scripts/speaker-diarization/.venv/bin/pip install -r src/scripts/speaker-diarization/requirements.txt
-          ```
-        - [ ] Diarisierung je Teil starten (nativ auf macOS, GPU über MPS; unter 30 Minuten je Teil; `INDEX=00`, `01`, …):
+        - [ ] Docker-Image bauen (falls nicht vorhanden): `docker build -t srw-speaker-diarization src/scripts/speaker-diarization`
+        - [ ] Diarisierung je Teil starten (dauert Stunden; `INDEX=00`, `01`, …):
           ```bash
           INDEX=00
-          src/scripts/speaker-diarization/.venv/bin/python src/scripts/speaker-diarization/speaker_diarization.py \
-            sessions-media-files/$SESSION/$SESSION-audio-$INDEX.wav \
-            sessions-media-files/$SESSION/$SESSION-speakers-$INDEX.rttm \
-            $HUGGING_FACE_API_TOKEN
+          docker run --rm -v $(pwd)/sessions-media-files/$SESSION:/session -w /session \
+            srw-speaker-diarization $SESSION-audio-$INDEX.wav $SESSION-speakers-$INDEX.rttm $HUGGING_FACE_API_TOKEN
           ```
+          Alternative auf dem Mac (GPU, schneller): [ohne Docker laut README](https://github.com/JensWinter/StadtratWatch-web/blob/main/src/scripts/speaker-diarization/README.md#run-locally-without-docker-macos-gpu).
           - [ ] Teil 00
           - [ ] Teil 01 (falls vorhanden)
           - [ ] Teil 02 (falls vorhanden)
