@@ -31,8 +31,8 @@ S3-Ordner im Bucket `stadtrat-watch` (flach, Dateiname enthält das Datum; Ausna
 `sessions-speakers-redacted`, `sessions-speeches`, `sessions-speeches-redacted`, `sessions-speeches-with-transcriptions`.
 
 Reihenfolge: Die Diarisierung (Abschnitt 3) dauert Stunden. Am besten früh starten und währenddessen die Abschnitte 1
-und 2 abarbeiten. Die drei Zweige A (Abstimmungen), B (Reden) und C (OParl) hängen nicht voneinander ab; erst
-Abschnitt 4 braucht alle drei.
+und 2 abarbeiten. Zweig B (Reden) braucht das Video, das in Zweig A (Abstimmungen) heruntergeladen wird. Sonst hängen
+die drei Zweige A, B und C (OParl) nicht voneinander ab; erst Abschnitt 4 braucht alle drei.
 
 ---
 
@@ -173,6 +173,7 @@ Abschnitt 4 braucht alle drei.
   docker run --rm -v $(pwd)/sessions-media-files/$SESSION:/session -w /session \
     srw-speaker-diarization $SESSION-audio-$INDEX.wav $SESSION-speakers-$INDEX.rttm $HUGGING_FACE_API_TOKEN
   ```
+  Alternative auf dem Mac (GPU, schneller): [ohne Docker laut README](https://github.com/JensWinter/StadtratWatch-web/blob/main/src/scripts/speaker-diarization/README.md#run-locally-without-docker-macos-gpu).
   - [ ] Teil 00
   - [ ] Teil 01 (falls vorhanden)
   - [ ] Teil 02 (falls vorhanden)

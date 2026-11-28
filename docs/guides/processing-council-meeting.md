@@ -177,6 +177,8 @@ docker run \
   $HUGGING_FACE_API_TOKEN
 ```
 
+Alternatively, on a Mac with Apple Silicon, [run it natively on the GPU](../../src/scripts/speaker-diarization/README.md#run-locally-without-docker-macos-gpu).
+
 ## Parse Speakers
 
 This tool parses multiple rttm files (from one session) and generates a single json file containing all speakers data.

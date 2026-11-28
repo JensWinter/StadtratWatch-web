@@ -130,50 +130,6 @@ src/scripts/speaker-diarization/.venv/bin/python src/scripts/speaker-diarization
   $HUGGING_FACE_API_TOKEN
 ```
 
-## CPU (Docker) vs. MPS (native)
-
-Measured on a 10-minute excerpt of a real session:
-
-| Run          | Run time           |
-| ------------ | ------------------ |
-| CPU (Docker) | _not measured yet_ |
-| MPS (native) | _not measured yet_ |
-
-Diarization error rate of the MPS run against the CPU run: _not measured yet_
-
-To repeat the measurement, cut an excerpt (minutes 10 to 20), run both and compare the RTTM files. Run the native command once beforehand, so both runs load the model from the same local cache instead of downloading it. Run from the repository root:
-
-```bash
-DATE=2025-09-25
-HUGGING_FACE_API_TOKEN=hf_
-ffmpeg -ss 600 -t 600 -i sessions-media-files/$DATE/$DATE-audio-00.wav -c copy -y sessions-media-files/$DATE/$DATE-excerpt.wav
-```
-
-```bash
-time docker run \
-  --rm \
-  -v $(pwd)/sessions-media-files/$DATE:/session \
-  -v $HOME/.cache/huggingface:/root/.cache/huggingface \
-  -w /session \
-  srw-speaker-diarization $DATE-excerpt.wav $DATE-excerpt-cpu.rttm \
-  $HUGGING_FACE_API_TOKEN
-```
-
-```bash
-time src/scripts/speaker-diarization/.venv/bin/python src/scripts/speaker-diarization/speaker_diarization.py \
-  sessions-media-files/$DATE/$DATE-excerpt.wav \
-  sessions-media-files/$DATE/$DATE-excerpt-mps.rttm \
-  $HUGGING_FACE_API_TOKEN
-```
-
-```bash
-src/scripts/speaker-diarization/.venv/bin/python src/scripts/speaker-diarization/compare_rttm.py \
-  sessions-media-files/$DATE/$DATE-excerpt-cpu.rttm \
-  sessions-media-files/$DATE/$DATE-excerpt-mps.rttm
-```
-
-The diarization error rate should be close to 0 %. If it is not, MPS must not be the default device.
-
 ## Update dependencies
 
 `requirements.txt` pins every dependency for Linux (Docker) and macOS. Change the version in `requirements.in`, then regenerate the pins with [uv](https://docs.astral.sh/uv/) inside the speaker-diarization directory:
