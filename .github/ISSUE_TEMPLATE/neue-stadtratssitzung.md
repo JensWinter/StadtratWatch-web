@@ -40,6 +40,8 @@ Abschnitt 4 braucht alle drei.
 - [ ] Branch für dieses Issue angelegt und auf aktuellem Stand: `git merge main`
 - [ ] `.env.local` vollständig (AWS-, OpenAI-, Typesense-, OParl-Variablen; siehe `.env.sample`), `HUGGING_FACE_API_TOKEN`
       gesetzt
+- [ ] HuggingFace-Konto hinter `HUGGING_FACE_API_TOKEN` hat die Bedingungen von
+      [`pyannote/speaker-diarization-community-1`](https://huggingface.co/pyannote/speaker-diarization-community-1) akzeptiert
 - [ ] Docker läuft
 - [ ] Prüfen, ob alles online ist: YouTube-Video, Tagesordnung und Drucksachen im Ratsinfo, Sitzungsprotokoll
 - [ ] Registry `data/$PARLIAMENT_PERIOD/registry.json`, Eintrag für die Sitzung in `sessions`:
@@ -165,7 +167,7 @@ Abschnitt 4 braucht alle drei.
   docker run --rm -v $(pwd)/sessions-media-files/$SESSION:/session -w /session jrottenberg/ffmpeg:4.4-scratch \
     -stats -i $SESSION-video.mp4 -ac 1 -ar 16000 -b:a 256k -y $SESSION-audio.mp3
   ```
-- [ ] Docker-Image bauen (falls nicht vorhanden): `docker build -t srw-speaker-diarization src/scripts/speaker-diarization`
+- [ ] Docker-Image bauen (immer, auch wenn vorhanden): `docker build -t srw-speaker-diarization src/scripts/speaker-diarization`
 - [ ] Diarisierung je Teil starten (dauert Stunden; `INDEX=00`, `01`, …):
   ```bash
   INDEX=00
