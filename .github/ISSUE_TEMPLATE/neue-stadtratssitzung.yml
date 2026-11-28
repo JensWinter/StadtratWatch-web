@@ -44,8 +44,8 @@ body:
         `sessions-configs`, `sessions-raw`, `sessions-scan-results`, `sessions-scan-results-redacted`, `sessions-speakers`,
         `sessions-speakers-redacted`, `sessions-speeches`, `sessions-speeches-redacted`, `sessions-speeches-with-transcriptions`.
 
-        Reihenfolge: Die drei Zweige A (Abstimmungen), B (Reden) und C (OParl) hängen nicht voneinander ab; erst Abschnitt 4
-        braucht alle drei.
+        Reihenfolge: Zweig B (Reden) braucht das Video, das in Zweig A (Abstimmungen) heruntergeladen wird. Sonst hängen die
+        drei Zweige A, B und C (OParl) nicht voneinander ab; erst Abschnitt 4 braucht alle drei.
 
         ---
 
