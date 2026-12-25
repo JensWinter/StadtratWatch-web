@@ -10,21 +10,5 @@
     "skipLibCheck": true,
     "types": ["bun"]
   },
-  "include": [
-    "src/deps/astro",
-    "src/scripts/check-paper-references",
-    "src/scripts/detect-ai-text",
-    "src/scripts/download-paper-files",
-    "src/scripts/fetch-oparl",
-    "src/scripts/generate-image-assets",
-    "src/scripts/generate-oparl-derivatives",
-    "src/scripts/generate-paper-assets",
-    "src/scripts/generate-paper-votings",
-    "src/scripts/index-search",
-    "src/scripts/parse-speakers",
-    "src/scripts/scan-voting-images",
-    "src/scripts/scrape-oparl",
-    "src/scripts/shared",
-    "src/scripts/speech-to-text"
-  ]
+  "include": ["src"]
 }

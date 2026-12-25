@@ -1,6 +1,5 @@
 [test]
 root = "src"
-pathIgnorePatterns = []
 
 [fmt]
 printWidth = 120

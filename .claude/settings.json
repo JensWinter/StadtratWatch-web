@@ -3,8 +3,8 @@
     "allow": [
       "Bash(bun run format:check)",
       "Bash(bun run lint)",
-      "Bash(deno test)",
-      "Bash(deno check src/)"
+      "Bash(bun run typecheck)",
+      "Bash(bun run test)"
     ],
     "deny": [
       "Read(./.env)",

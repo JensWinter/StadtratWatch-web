@@ -1,5 +1,4 @@
-import { createHash } from 'node:crypto';
-import { readdir, readFile } from 'node:fs/promises';
+import { readdir } from 'node:fs/promises';
 import * as path from 'node:path';
 
 import type { PutObjectCommandInput } from '@aws-sdk/client-s3';
@@ -194,7 +193,7 @@ export async function collectWebAssets(directory: string, prefix: string): Promi
     const entryPath = path.join(entry.parentPath, entry.name);
     const relativeKey = path.relative(directory, entryPath).split(path.sep).join('/');
     const key = base ? `${base}/${relativeKey}` : relativeKey;
-    assets.push({ key, body: new Uint8Array(await readFile(entryPath)) });
+    assets.push({ key, body: await Bun.file(entryPath).bytes() });
   }
   return assets.sort((first, second) => first.key.localeCompare(second.key));
 }
@@ -272,7 +271,7 @@ function normalizeEtag(etag: string): string {
 }
 
 function md5Hex(body: Uint8Array<ArrayBuffer>): string {
-  return createHash('md5').update(body).digest('hex');
+  return new Bun.CryptoHasher('md5').update(body).digest('hex');
 }
 
 function invalidationPathsFor(touchedKeys: string[]): string[] {

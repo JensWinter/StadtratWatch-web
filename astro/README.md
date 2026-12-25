@@ -29,7 +29,7 @@ astro/
 │   ├── components/      # Reusable Astro/Alpine.js components
 │   ├── data-analysis/   # Voting analysis algorithms
 │   ├── layouts/         # Page layouts
-│   ├── models/          # TypeScript models (shared with Deno)
+│   ├── models/          # TypeScript models (shared with the Bun scripts in src/)
 │   ├── pages/           # Routes (file-based routing)
 │   │   └── api/v1/      # REST API endpoints
 │   └── styles/          # Global CSS

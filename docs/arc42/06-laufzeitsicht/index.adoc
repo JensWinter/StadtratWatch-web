@@ -16,7 +16,7 @@ betreibt (siehe Qualitätsziel #3, _Wartbarkeit & geringe Betriebskosten_):
 | Kontext | Charakter
 
 | *Datenverarbeitung (bedarfsweise)*
-| Eigenständige Skripte (Deno, Python, Shell), die manuell oder containerisiert
+| Eigenständige Skripte (Bun, Python, Shell), die manuell oder containerisiert
   gestartet werden und über die Datenablage entkoppelt sind. Hierher gehören die
   beiden Verarbeitungs-Pipelines.
 

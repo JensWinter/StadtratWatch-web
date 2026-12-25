@@ -1,6 +1,15 @@
-# Speaker diarization
+# speaker-diarization
 
-## Generate audio file from video file
+## Purpose
+
+Reads one part of a session's audio (`<session>-audio-<index>.wav`) and writes an RTTM file
+(`<session>-speakers-<index>.rttm`) that records which anonymous speaker talks when. It uses
+[pyannote](https://github.com/pyannote/pyannote-audio) and runs before `parse-speakers`, which combines the RTTM files of
+a session (see the processing order in [HOWTO](../../../docs/guides/HOWTO.md)).
+
+## Usage
+
+### Prepare the audio
 
 This is a preparation step to generate the audio file from the video file. The audio file is used as input for the speaker diarization process.
 
@@ -31,7 +40,7 @@ docker run \
   $DATE-audio.mp3
 ```
 
-## Split wav file into smaller segments
+### Split the audio into parts
 
 In case the audio file is too large (>5 hrs), it is recommended to split the audio file into smaller segments.
 
@@ -48,7 +57,7 @@ docker run \
   $DATE-audio-%02d.wav
 ```
 
-## Alternative: Combine both steps
+### Both steps in one command
 
 The following command combines the two steps into one command. The audio file is generated from the video file and split into smaller segments.
 
@@ -80,34 +89,7 @@ docker run \
   $DATE-audio-%02d.mp3
 ```
 
-## Build docker image for speaker diarization
-
-Run the following command inside the speaker-diarization directory to build the docker image.
-
-```
-docker build -t srw-speaker-diarization .
-```
-
-## Generate RTTM file
-
-The following command generates the RTTM file from the audio file. The RTTM file contains the speaker diarization information.
-Depending on the size (length) of the audio file, the process can take several hours. Run from the repository root:
-
-```bash
-DATE=2025-09-25
-INDEX=00
-HUGGING_FACE_API_TOKEN=hf_
-docker run \
-  --rm \
-  -v $(pwd)/sessions-media-files/$DATE:/session \
-  -w /session \
-  srw-speaker-diarization $DATE-audio-$INDEX.wav $DATE-speakers-$INDEX.rttm \
-  $HUGGING_FACE_API_TOKEN
-```
-
-The script uses the fastest available device (MPS, else CUDA, else CPU) and logs it as `Device:`. In Docker this is always the CPU.
-
-## Run locally without Docker (macOS, GPU)
+### Run locally (macOS, GPU)
 
 On a Mac with Apple Silicon, the script runs natively and uses the GPU via PyTorch MPS. This needs Python 3.12 and FFmpeg (`brew install ffmpeg`).
 
@@ -129,6 +111,30 @@ src/scripts/speaker-diarization/.venv/bin/python src/scripts/speaker-diarization
   sessions-media-files/$DATE/$DATE-speakers-$INDEX.rttm \
   $HUGGING_FACE_API_TOKEN
 ```
+
+## Docker
+
+Build the image from the repository root:
+
+```bash
+docker build -t srw-speaker-diarization src/scripts/speaker-diarization
+```
+
+Run it with the audio file, the RTTM output file and the HuggingFace token as arguments. Depending on the length of the audio file, this takes several hours. Run from the repository root:
+
+```bash
+DATE=2025-09-25
+INDEX=00
+HUGGING_FACE_API_TOKEN=hf_
+docker run \
+  --rm \
+  -v $(pwd)/sessions-media-files/$DATE:/session \
+  -w /session \
+  srw-speaker-diarization $DATE-audio-$INDEX.wav $DATE-speakers-$INDEX.rttm \
+  $HUGGING_FACE_API_TOKEN
+```
+
+The script uses the fastest available device (MPS, else CUDA, else CPU) and logs it as `Device:`. In Docker this is always the CPU.
 
 ## Update dependencies
 

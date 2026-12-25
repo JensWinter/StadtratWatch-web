@@ -103,6 +103,6 @@ Die Mitgliederzahl (in Magdeburg 57: 56 Stadträt:innen und die Oberbürgermeist
 
 == Geteilte, getypte Modelle als Quelle der Wahrheit
 
-Die Modelle liegen im Monorepo und werden über den Deno-Workspace von beiden Teilsystemen verwendet. So beschreibt genau eine Definition die Struktur, die die Pipeline schreibt und die Web-Anwendung liest; Abweichungen zwischen erzeugten und dargestellten Daten werden dadurch ausgeschlossen, was die Datenkorrektheit stützt.
+Die Modelle liegen im Monorepo und werden über den Bun-Workspace von beiden Teilsystemen verwendet. So beschreibt genau eine Definition die Struktur, die die Pipeline schreibt und die Web-Anwendung liest; Abweichungen zwischen erzeugten und dargestellten Daten werden dadurch ausgeschlossen, was die Datenkorrektheit stützt.
 
 Eine bewusste Eigenheit ist die *Verknüpfung über Namen statt technischer Schlüssel* in den Sitzungsdaten: Vota und Redebeiträge referenzieren die Person über ihren Namen, nicht über eine ID. Das hält die aus Video gewonnenen Sitzungsdateien menschenlesbar und unabhängig prüfbar; die Zuordnung zur Registry-Person erfolgt über den Namen.

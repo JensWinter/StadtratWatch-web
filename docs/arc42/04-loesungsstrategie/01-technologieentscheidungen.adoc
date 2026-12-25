@@ -12,8 +12,8 @@ Die folgenden Entscheidungen prägen die Architektur am stärksten. Anders als d
 | *Statisch ausgelieferte Web-Anwendung (Astro)*
 | Die überwiegend lesende, sich selten ändernde Datenbasis wird zur Bauzeit in statische Seiten überführt. Es ist kein Anwendungsserver zu betreiben, die Auslieferung erfolgt über günstiges Standard-Hosting/CDN, und die Seiten laden schnell — was Betriebskosten, Wartbarkeit und Zugänglichkeit zugleich dient. (Vertieft in <<adr-0002,ADR-0002>>.)
 
-| *Datenverarbeitung mit Deno*
-| Die Pipeline ist durchgängig in TypeScript geschrieben und teilt sich über einen Monorepo-Workspace die Datenmodelle mit der Web-Anwendung. Deno benötigt keinen separaten Build-Schritt und ist standardmäßig restriktiv bei Datei- und Netzzugriffen.
+| *Datenverarbeitung mit Bun*
+| Die Pipeline ist durchgängig in TypeScript geschrieben und teilt sich über einen Monorepo-Workspace die Datenmodelle mit der Web-Anwendung. Bun führt TypeScript ohne separaten Build-Schritt aus und bringt Test-Runner, Formatter und Linter mit. (Vertieft in <<adr-0007,ADR-0007>>.)
 
 | *Geteilte Modelle im Monorepo*
 | Pipeline und Web-Anwendung verwenden dieselben getypten Modelle als einzige

@@ -13,8 +13,8 @@ Sitzungsdateien zusammenlaufen:
 * der *Abstimmungs-Zweig*, der per OCR die Abstimmungstafeln ausliest, und
 * der *Rede-Zweig*, der aus der Tonspur Diarisierung und Transkription gewinnt.
 
-Bemerkenswert ist der heterogene Technologie-Stack: Neben den Deno/TypeScript-
-Stufen kommen ein Python-Skript (Diarisierung) und Shell-/ffmpeg-Schritte
+Bemerkenswert ist der heterogene Technologie-Stack: Neben den TypeScript-Stufen
+(Bun) kommen ein Python-Skript (Diarisierung) und Shell-/ffmpeg-Schritte
 (Audio-Extraktion, Zuschnitt) zum Einsatz. Die Stufen sind über Dateien
 entkoppelt; jede liest ihre Eingabe und schreibt ihr Ergebnis zurück.
 

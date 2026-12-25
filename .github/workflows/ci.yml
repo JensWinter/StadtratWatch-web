@@ -18,26 +18,6 @@ permissions:
   contents: read
 
 jobs:
-  deno-checks:
-    name: Deno Checks
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v7
-
-      - name: Setup Deno
-        uses: denoland/setup-deno@v2
-        with:
-          deno-version: v2.x
-          cache: true
-
-      - name: Deno type check
-        run: deno check src
-
-      - name: Deno tests
-        run: deno test --permit-no-files
-
   bun-checks:
     name: Bun Checks
     runs-on: ubuntu-latest

@@ -25,6 +25,8 @@ Große, generierte Binärdaten gehören nicht in das Repository. Abstimmungs-PNG
 
 Alle drei Bestände sind generierte `output/`-Artefakte und *nicht committet*; der Build liest das committete Derivat `data/paper-index.json` (siehe Abschnitt _OParl-Precompile-Derivate_ unten). Jeder der drei Generatoren (`generate-paper-assets`, `generate-image-assets`, `generate-paper-votings`) veröffentlicht seine Assets skriptgesteuert über ein `--push`-Flag.
 
+`generate-image-assets` setzt die Abstimmungs-PNGs in Verdana und bricht ab, wenn die Schrift fehlt, weil eine andere Schrift andere Zeilenumbrüche ergäbe. macOS bringt Verdana mit; unter Linux (auch im Docker-Image) liefert sie das Paket `msttcorefonts`.
+
 == Externer OParl-Rohdaten-Snapshot
 
 Der OParl-Datenbestand (`data/oparl-magdeburg/`) ist umfangreich, wird bei jedem Scrape vollständig neu geschrieben und ist aus der OParl-Schnittstelle reproduzierbar. Er liegt daher *nicht im Repository*, sondern extern in AWS S3 unter dem Präfix `oparl/` und wird über CloudFront öffentlich ausgeliefert. Es wird genau ein „aktueller“ Snapshot gehalten: inhaltsadressierte, unveränderliche Blobs (`oparl/<datei>.<sha>.json.gz`) zusammen mit einer kleinen `manifest.json`. Weil die Blob-Namen inhaltsbasiert sind, ist nie eine CloudFront-Invalidierung nötig.

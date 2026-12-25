@@ -74,7 +74,7 @@ Das Repository ist öffentlich. StadtratWatch nutzt deshalb die Sicherheitsfunkt
 | Über die private Meldefunktion von GitHub und `SECURITY.md` können Finder:innen Lücken melden, ohne sie öffentlich zu machen. Zum Geltungsbereich gehören neben Website, API und Code auch die selbst gehosteten Dienste Typesense und Matomo.
 |===
 
-Bewusst nicht abgedeckt sind die Deno-Abhängigkeiten, weil die Skripte auf Bun umziehen (<<adr-0007,ADR-0007>>) und die verbliebenen Deno-Pakete bald entfallen, sowie die Docker-Images in `docker/`, weil sie nur kurzzeitig auf dem Rechner einer:eines Maintainer:in laufen. Die Aktualität des Typesense-Containers auf dem Projekt-Server liegt außerhalb dieses Repositorys.
+Bewusst nicht abgedeckt sind die Docker-Images in `docker/`, weil sie nur kurzzeitig auf dem Rechner einer:eines Maintainer:in laufen. Die Aktualität des Typesense-Containers auf dem Projekt-Server liegt außerhalb dieses Repositorys.
 
 == Datensparsame Reichweitenmessung
 

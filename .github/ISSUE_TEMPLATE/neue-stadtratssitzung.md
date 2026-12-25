@@ -287,7 +287,7 @@ die drei Zweige A, B und C (OParl) nicht voneinander ab; erst Abschnitt 4 brauch
       deren Titel den Fehler benennt
 - [ ] Commit(s) und Push des Branches
 - [ ] PR gegen `main` öffnen, mit „Closes #<Nummer dieses Issues>"
-- [ ] CI grün (Deno, Bun, Astro)
+- [ ] CI grün (Bun, Astro)
 - [ ] PR mergen → Netlify baut automatisch
 - [ ] Live-Seite prüfen: `https://stadtratwatch.de/pp/$PARLIAMENT_PERIOD/session/$SESSION/`
 - [ ] Issue schließen (falls nicht automatisch)

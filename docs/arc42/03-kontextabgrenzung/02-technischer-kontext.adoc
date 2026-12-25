@@ -33,7 +33,7 @@ cloud "Static Hosting / CDN" as Host
 actor "Browser\n(Endnutzer:in)" as Browser
 
 rectangle "StadtratWatch" #lightyellow {
-  component "Datenverarbeitungs-\nPipeline (Deno)" as Pipe
+  component "Datenverarbeitungs-\nPipeline (Bun)" as Pipe
   database "Datenbestand (JSON)" as Data
   component "Web-Anwendung (Astro)" as Web
 }
