@@ -8,6 +8,7 @@
   "scripts": {
     "typecheck": "bun check",
     "test": "bun test",
+    "lint": "bun lint src",
     "format": "bun fmt src",
     "format:check": "bun fmt --check src"
   },

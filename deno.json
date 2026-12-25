@@ -33,29 +33,6 @@
     "@std/path": "jsr:@std/path@^1.0.8",
     "@std/testing": "jsr:@std/testing@^1.0.5"
   },
-  "lint": {
-    "include": ["src/"],
-    "exclude": [
-      "!src/scripts/check-paper-references/",
-      "!src/scripts/detect-ai-text/",
-      "!src/scripts/download-paper-files/",
-      "!src/scripts/fetch-oparl/",
-      "!src/scripts/generate-image-assets/",
-      "!src/scripts/generate-oparl-derivatives/",
-      "!src/scripts/generate-paper-assets/",
-      "!src/scripts/generate-paper-votings/",
-      "!src/scripts/index-search/",
-      "!src/scripts/parse-speakers/",
-      "!src/scripts/scan-voting-images/",
-      "!src/scripts/scrape-oparl/",
-      "!src/scripts/shared/**/*.test.ts",
-      "!src/scripts/speech-to-text/"
-    ],
-    "rules": {
-      "tags": ["recommended"],
-      "include": ["verbatim-module-syntax"]
-    }
-  },
   "test": {
     "include": ["src/"],
     "exclude": ["src/deps/astro/"]

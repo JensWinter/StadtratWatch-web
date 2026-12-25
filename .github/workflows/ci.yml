@@ -35,9 +35,6 @@ jobs:
       - name: Deno type check
         run: deno check src
 
-      - name: Deno linter
-        run: deno lint
-
       - name: Deno tests
         run: deno test --permit-no-files
 
@@ -59,6 +56,9 @@ jobs:
 
       - name: Bun formatter check
         run: bun run format:check
+
+      - name: Bun linter
+        run: bun run lint
 
       - name: Bun type check
         run: bun run typecheck
