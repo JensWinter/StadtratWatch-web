@@ -6,7 +6,6 @@ export class OparlClient {
   public async fetchObjects(objectsUrl: string, createdSince: string | null): Promise<OparlObject[]> {
     console.log('Fetching objects from', objectsUrl);
 
-    let pageIndex = 1;
     const objects = [];
 
     let url = OparlClient.buildUrlWithParams(objectsUrl, createdSince);
@@ -16,7 +15,6 @@ export class OparlClient {
         const page = await response.json();
         objects.push(...page.data);
 
-        pageIndex++;
         url = OparlClient.buildUrlWithParams(page.links.next, createdSince);
 
         await new Promise((resolve) => setTimeout(resolve, this.fetchDelayMs));

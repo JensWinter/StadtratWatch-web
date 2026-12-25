@@ -41,18 +41,19 @@ For detailed instructions on running data processing scripts (OParl scraping, pa
 For code quality:
 ```bash
 bun run format          # Format code (all of src/, see Bun Scripts)
-deno lint               # Lint code
+bun run lint            # Lint code (all of src/, see Bun Scripts)
 deno test --permit-no-files  # Run tests
 deno check src/         # Type-check code
 ```
 
 ### Bun Scripts
 
-The scripts in `src/` are moving from Deno to Bun one by one (see ADR-0007). Folders already on Bun are listed in `tsconfig.json` `include`; `deno lint` still covers them, `deno check`/`deno test` skip them. Exception: `src/scripts/shared/` runs on both runtimes until the last script that uses it is on Bun, so `deno check` still covers its code and only its tests are skipped. `bun run format` covers all of `src/`, whatever the runtime.
+The scripts in `src/` are moving from Deno to Bun one by one (see ADR-0007). Folders already on Bun are listed in `tsconfig.json` `include`; `deno check`/`deno test` skip them. Exception: `src/scripts/shared/` runs on both runtimes until the last script that uses it is on Bun, so `deno check` still covers its code and only its tests are skipped. `bun run format` and `bun run lint` cover all of `src/`, whatever the runtime.
 
 ```bash
 bun install             # Install dependencies
 bun run format          # Format src/ (bun fmt; format:check to check only)
+bun run lint            # Lint src/ (bun lint)
 bun run typecheck       # Type-check migrated folders (bun check)
 bun run test            # Run tests of migrated folders (never pass paths)
 ```
