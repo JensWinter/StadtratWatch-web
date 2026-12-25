@@ -36,7 +36,7 @@ Die ADRs folgen einem schlanken https://adr.github.io/madr/[MADR]-Format. Die me
 
 | <<adr-0007,ADR-0007>>
 | Bun statt Deno für die Verarbeitungs-Pipeline
-| Vorgeschlagen
+| Akzeptiert
 |===
 
 include::adr-0001-json-datenbestand.adoc[leveloffset=+1]

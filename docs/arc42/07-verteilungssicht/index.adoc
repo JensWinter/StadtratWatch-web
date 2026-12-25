@@ -32,7 +32,7 @@ skinparam shadowing false
 skinparam componentStyle rectangle
 
 actor "Maintainer:in" as Maint
-node "Arbeitsplatz\n(lokal, Docker/Deno)" as Local
+node "Arbeitsplatz\n(lokal, Docker/Bun)" as Local
 cloud "Externe Quellen\n& KI-Dienste" as Quellen
 
 node "GitHub" as GH {

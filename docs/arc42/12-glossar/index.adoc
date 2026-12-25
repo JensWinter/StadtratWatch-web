@@ -90,7 +90,7 @@ Dieses Glossar führt die wichtigsten Fach- und Technikbegriffe von StadtratWatc
   Sprecher:innen-Segmente zu Personen.
 
 | *Verarbeitungs-Pipeline*
-| Sammelbegriff für die bedarfsweise ausgeführten Deno-Schritte, die externe
+| Sammelbegriff für die bedarfsweise ausgeführten Skripte, die externe
   Quellen abrufen, verarbeiten (OParl-Abruf, OCR, Diarisierung, Transkription,
   Asset- und Index-Erzeugung) und das Ergebnis in die Datenablage schreiben
   (Baustein, siehe Kapitel 5).
@@ -102,11 +102,11 @@ Dieses Glossar führt die wichtigsten Fach- und Technikbegriffe von StadtratWatc
 
 | *Geteilte Modelle*
 | Die getypten TypeScript-Datenmodelle (Registry, Sitzungs-Scans, Reden,
-  OParl-Objekte), die Pipelines und Web-Anwendung über den Deno-Workspace
+  OParl-Objekte), die Pipelines und Web-Anwendung über den Bun-Workspace
   gemeinsam nutzen — die _Quelle der Wahrheit_ für die Datenstruktur (siehe ADR-0004).
 
-| *Deno*
-| Laufzeitumgebung der Verarbeitungs-Pipelines. Stellt über Workspaces zugleich die
+| *Bun*
+| Laufzeitumgebung der Verarbeitungs-Pipelines. Stellt über einen Workspace zugleich die
   geteilten Modelle für beide Teilsysteme bereit.
 
 | *Astro*

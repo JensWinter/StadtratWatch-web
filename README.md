@@ -23,7 +23,7 @@ Eine umfassende Plattform für Bürgerbeteiligung und Transparenz im Magdeburger
 - **Chart.js + D3.js** - Datenvisualisierung
 
 ### Backend & Datenverarbeitung
-- **Deno** - Moderne JavaScript/TypeScript-Runtime
+- **Bun** - JavaScript/TypeScript-Runtime für die Verarbeitungsskripte
 - **Docker** - Containerisierte Verarbeitungspipeline
 - **Typesense** - Hochperformante Suchmaschine
 - **OpenAI API** - Sprachtranskription
@@ -42,7 +42,7 @@ StadtratWatch-web/
 │   └── package.json
 ├── data/                       # Parlamentsdaten
 ├── docker/                     # Container-Definitionen
-├── src/                        # Deno-Skripte
+├── src/                        # Bun-Skripte
 └── typesense/                  # Suchindex-Konfiguration
 ```
 

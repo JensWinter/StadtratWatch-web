@@ -3,7 +3,7 @@
 
 Die Verarbeitungs-Pipelines (Kapitel 5, Ebene 2) sind kein betriebener Dienst,
 sondern werden *bedarfsweise und manuell* auf dem Arbeitsplatz einer:eines
-Maintainer:in ausgeführt — als Deno-, Python- und Shell-Skripte, für die jeweils
+Maintainer:in ausgeführt — als Bun-, Python- und Shell-Skripte, für die jeweils
 ein Docker-Image bereitsteht (`docker/`). Es gibt keinen Scheduler und keinen
 Server, der die Pipelines automatisch anstößt; der Anstoß und die fachliche
 Reihenfolge liegen in menschlicher Hand (siehe `docs/guides/HOWTO.md`).
@@ -29,7 +29,7 @@ cloud "HuggingFace" as HF
 cloud "Pangram API" as Pangram
 
 node "Arbeitsplatz (lokal)" as Local {
-  artifact "Pipeline-Container\n(Deno / Python / Shell)" as Pipe
+  artifact "Pipeline-Container\n(Bun / Python / Shell)" as Pipe
   database "Repo-Klon\n(Datenablage)" as LocalData
 }
 
@@ -64,7 +64,7 @@ Pipe --> TS : Index schreiben
 | Knoten | Umgebung / Artefakt | Kanäle
 
 | *Arbeitsplatz (lokal)*
-| Rechner einer:eines Maintainer:in mit Docker- und Deno-Laufzeit sowie einem
+| Rechner einer:eines Maintainer:in mit Docker- und Bun-Laufzeit sowie einem
   Klon des Repositories. Trägt die API-Keys (OpenAI, HuggingFace, Pangram, AWS,
   Typesense-Admin) lokal, etwa über eine `.env`-Datei.
 | Stößt die Pipeline-Stufen an, liest/schreibt die lokale Datenablage.
@@ -100,7 +100,7 @@ Pipe --> TS : Index schreiben
 
 | *Verarbeitungs-Pipelines*
 | Arbeitsplatz (lokal), containerisiert
-| Deno-/Python-/Shell-Skripte je Stufe (`docker/*.Dockerfile`).
+| Bun-/Python-/Shell-Skripte je Stufe (`docker/*.Dockerfile`).
 
 | *Datenablage* (geschriebener Teil)
 | Lokaler Repo-Klon → GitHub-Repository

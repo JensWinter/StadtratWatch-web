@@ -28,7 +28,7 @@ export function tryGetPushEnv(): PushEnv {
 }
 
 function requireEnv(name: string): string {
-  const value = process.env[name];
+  const value = Bun.env[name];
   if (!value) {
     console.error(`Environment variable ${name} must be set when using --push.`);
     process.exit(1);

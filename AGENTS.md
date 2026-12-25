@@ -4,16 +4,16 @@ This file provides guidance to AI Agents when working with code in this reposito
 
 ## Project Overview
 
-StadtratWatch is a civic participation platform for tracking city council sessions in Magdeburg, Germany. It processes videos, transcribes speeches, tracks voting patterns, and provides comprehensive analysis tools for democratic participation. The project consists of a static frontend (Astro) and data processing pipelines (Deno).
+StadtratWatch is a civic participation platform for tracking city council sessions in Magdeburg, Germany. It processes videos, transcribes speeches, tracks voting patterns, and provides comprehensive analysis tools for democratic participation. The project consists of a static frontend (Astro) and data processing pipelines (Bun).
 
 ## Repository Structure
 
 This is a **monorepo** with two main runtime environments:
 
 - **astro/** - Web application (Node.js/npm)
-- **src/** - Data processing scripts (Deno)
+- **src/** - Data processing scripts (Bun)
 
-The two parts share TypeScript models through Deno workspaces (defined in deno.json).
+The two parts share TypeScript models through a Bun workspace (defined in the root `package.json`).
 
 ## Common Commands
 
@@ -34,28 +34,16 @@ npm test                # Run Vitest tests
 npm run check           # Type-check (astro check)
 ```
 
-### Deno Scripts
+### Bun Scripts (from repository root)
 
-For detailed instructions on running data processing scripts (OParl scraping, paper assets, video processing, search indexing, etc.), see **docs/guides/HOWTO.md**.
-
-For code quality:
-```bash
-bun run format          # Format code (all of src/, see Bun Scripts)
-bun run lint            # Lint code (all of src/, see Bun Scripts)
-deno test --permit-no-files  # Run tests
-deno check src/         # Type-check code
-```
-
-### Bun Scripts
-
-The scripts in `src/` are moving from Deno to Bun one by one (see ADR-0007). Folders already on Bun are listed in `tsconfig.json` `include`; `deno check`/`deno test` skip them. Exception: `src/scripts/shared/` runs on both runtimes until the last script that uses it is on Bun, so `deno check` still covers its code and only its tests are skipped. `bun run format` and `bun run lint` cover all of `src/`, whatever the runtime.
+For running the data processing scripts (OParl scraping, paper assets, video processing, search indexing, etc.), see the processing order in **docs/guides/HOWTO.md** and each script's `README.md`.
 
 ```bash
 bun install             # Install dependencies
 bun run format          # Format src/ (bun fmt; format:check to check only)
 bun run lint            # Lint src/ (bun lint)
-bun run typecheck       # Type-check migrated folders (bun check)
-bun run test            # Run tests of migrated folders (never pass paths)
+bun run typecheck       # Type-check src/ (bun check)
+bun run test            # Run tests in src/ (bun test)
 ```
 
 ## Architecture
@@ -78,7 +66,7 @@ Processed data lives in `data/`: one directory per parliament period with its `r
 
 ### Key Models
 
-Models are **shared between Astro and the scripts in `src/`** via Deno and Bun workspaces. The canonical definitions live in `astro/src/models/` and are re-exported to the scripts through the `@srw-astro/models` workspace package in `src/deps/astro/`:
+Models are **shared between Astro and the scripts in `src/`** via a Bun workspace. The canonical definitions live in `astro/src/models/` and are re-exported to the scripts through the `@srw-astro/models` workspace package in `src/deps/astro/`:
 
 - `astro/src/models/oparl.ts` - OParl types (OparlBody, OparlMeeting, OparlPaper, OparlFile, etc.)
 - `astro/src/models/registry.ts` - Parliament period registry (sessions, persons, factions, parties)
@@ -159,14 +147,12 @@ Each data processing script has a corresponding Dockerfile in `docker/` for cont
 
 - Enable the versioned pre-commit hook once per clone: `git config core.hooksPath .githooks`
 - Astro: Use `npm test` in astro/ directory (Vitest)
-- Deno scripts: Use `@std/testing` and run with `deno test`
 - Bun scripts: Use `bun:test` and run with `bun run test`
 - Manual testing: Run `npm run dev` in astro/ to see changes live
 
 ### Continuous Integration
 
 The project uses GitHub Actions for automated quality checks (`.github/workflows/ci.yml`) on push/PR to main branch:
-- Deno Checks
 - Bun Checks
 - Astro Checks
 
@@ -216,7 +202,7 @@ Index is rebuilt with index-search script (see src/scripts/index-search/README.m
 
 ## Code Conventions
 
-- **Shared models**: Define canonical model changes in `astro/src/models/`. A new model file also needs a one-line re-export in `src/deps/astro/` and an entry in the `exports` map of both `src/deps/astro/package.json` and `src/deps/astro/deno.json`
+- **Shared models**: Define canonical model changes in `astro/src/models/`. A new model file also needs a one-line re-export in `src/deps/astro/` and an entry in the `exports` map of `src/deps/astro/package.json`
 - **`src/` formatting**: `bun fmt`, single quotes, 120 char line width (see `bunfig.toml`)
 - **Astro formatting**: Uses Prettier with .prettierrc
 - **File naming**: Use kebab-case for directories and TypeScript files. Existing camelCase and PascalCase files keep their names

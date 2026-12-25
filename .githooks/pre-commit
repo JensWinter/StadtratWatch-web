@@ -20,8 +20,6 @@ run_check() {
 if echo "$STAGED_FILES" | grep -q '^src/'; then
   run_check "bun run format:check" bun run format:check
   run_check "bun run lint" bun run lint
-  run_check "deno check src" deno check src
-  run_check "deno test" deno test --permit-no-files
   run_check "bun run typecheck" bun run typecheck
   run_check "bun run test" bun run test
 fi

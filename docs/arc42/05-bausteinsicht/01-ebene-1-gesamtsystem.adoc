@@ -15,7 +15,7 @@ skinparam shadowing false
 cloud "Externe Quellen &\nDienste" as Extern
 
 rectangle "StadtratWatch" #lightyellow {
-  component "Verarbeitungs-\nPipelines (Deno)" as Pipe
+  component "Verarbeitungs-\nPipelines (Bun)" as Pipe
   database "Datenablage\n(JSON-Dateien)" as Data
   component "Web-Anwendung\n(Astro)" as Web
   component "Geteilte Modelle\n(TypeScript)" as Models
@@ -61,8 +61,8 @@ Models .. Web
 [NOTE]
 ====
 Die geteilten Modelle liegen primär in der Web-Anwendung (`astro/src/models/`) und
-werden der Deno-Seite über den Workspace (`src/deps/astro/`) als Re-Export
-bereitgestellt. Damit nutzen Web-Anwendung und Deno-Pipelines dieselben
+werden den Skripten über den Bun-Workspace (`src/deps/astro/`) als Re-Export
+bereitgestellt. Damit nutzen Web-Anwendung und Pipelines dieselben
 TypeScript-Definitionen.
 ====
 

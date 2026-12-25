@@ -3,7 +3,7 @@
 Die Verarbeitung ist kein einzelnes Programm, sondern eine Reihe eigenständiger
 Skripte, die in einer festen Reihenfolge ausgeführt werden und über die Datenablage
 entkoppelt sind: Jede Stufe liest den bisherigen Bestand und/oder externe Quellen
-und schreibt ihr Ergebnis zurück. Die meisten Stufen sind in Deno/TypeScript
+und schreibt ihr Ergebnis zurück. Die meisten Stufen sind in TypeScript (Bun)
 geschrieben; die Sprecher:innen-Diarisierung läuft als Python-Skript, die Audio-Extraktion
 als Shell-Skript.
 

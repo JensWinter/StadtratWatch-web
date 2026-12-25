@@ -10,7 +10,7 @@ verarbeitet, miteinander verknüpft und allgemeinverständlich aufbereitet.
 
 Das Projekt wird ehrenamtlich von https://codefor.de/magdeburg/[Code for Magdeburg]
 betrieben. Es besteht aus einer statisch ausgelieferten Web-Anwendung (Astro) und
-einer vorgelagerten Datenverarbeitungs-Pipeline (Deno), die Modelle über einen
+einer vorgelagerten Datenverarbeitungs-Pipeline (Bun), die Modelle über einen
 Monorepo-Workspace teilen.
 
 include::01-aufgabenstellung.adoc[leveloffset=+1]

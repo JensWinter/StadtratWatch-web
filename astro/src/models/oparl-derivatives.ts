@@ -1,5 +1,5 @@
 // Canonical types for the precompiled OParl derivates. Kept import-free so the
-// Deno workspace can reexport them without pulling in Zod; the matching runtime
+// Bun workspace can reexport them without pulling in Zod; the matching runtime
 // schemas live in the Astro-only sibling oparl-derivatives.schema.ts.
 
 export type PaperIndexEntry = {
